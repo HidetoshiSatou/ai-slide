@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秋田満喫の旅 - 美食と癒しを求めて</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Reset & Variables */
+        :root {
+            --japan-blue: #2B4C7E; /* Aitetsu */
+            --cherry: #F4A7B9; /* Sakura-iro */
+            --wood: #866629; /* Cho-ji-cha */
+            --paper: #F7F6F5; /* Gofun-iro-ish */
+            --text-main: #333333;
+            --text-light: #F7F6F5;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Shippori Mincho', 'Noto Sans JP', serif;
+            background-color: var(--paper);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Slide Container */
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        /* Slide Styles */
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            z-index: 2;
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .slide.reverse .slide-content {
+            flex-direction: row-reverse;
+        }
+
+        .text-block {
+            flex: 1;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-left: 5px solid var(--japan-blue);
+            backdrop-filter: blur(5px);
+        }
+
+        .image-block {
+            flex: 1.2;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            display: block;
+        }
+
+        h1, h2 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--japan-blue);
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* Special Slide: Title */
+        #slide-title {
+            background-color: var(--japan-blue);
+            color: var(--text-light);
+            text-align: center;
+            background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M0 0h20L0 20z"/%3E%3C/g%3E%3C/svg%3E');
+        }
+
+        #slide-title .slide-content {
+            flex-direction: column;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 80px;
+            max-width: 800px;
+        }
+
+        #slide-title h1 {
+            color: var(--text-light);
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.2em;
+        }
+
+        #slide-title h2 {
+            color: var(--cherry);
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        /* Special Slide: Summary */
+        #slide-summary {
+            background-color: var(--wood);
+            color: var(--text-light);
+        }
+        
+        #slide-summary .text-block {
+            background: transparent;
+            border-left: none;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        #slide-summary h2 {
+            color: var(--text-light);
+            font-size: 2.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* Japanese Decorations */
+        .decoration {
+            position: absolute;
+            font-family: 'Shippori Mincho', serif;
+            font-size: 10rem;
+            opacity: 0.05;
+            z-index: 1;
+            pointer-events: none;
+            writing-mode: vertical-rl;
+        }
+
+        .top-right { top: 0; right: 20px; }
+        .bottom-left { bottom: 0; left: 20px; }
+
+        /* Navigation hints */
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: inherit;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="slides-container">
+
+    <!-- Slide 1: Title -->
+    <section id="slide-title" class="slide">
+        <div class="slide-content">
+            <h2>美食と癒しを求めて</h2>
+            <h1>秋田満喫の旅</h1>
+            <p>2025年 秋</p>
+        </div>
+        <div class="scroll-hint">▼ Scroll Down</div>
+    </section>
+
+    <!-- Slide 2: Kakunodate -->
+    <section class="slide">
+        <div class="decoration top-right">歴史</div>
+        <div class="slide-content">
+            <div class="text-block">
+                <h2>みちのくの小京都・角館</h2>
+                <p>最初の訪問地は、歴史ある武家屋敷が立ち並ぶ角館。</p>
+                <p>黒板塀（くろいたべい）とシダレザクラのコントラストが素晴らしく、まるで江戸時代にタイムスリップしたような感覚に陥りました。</p>
+                <p>静寂の中で感じる歴史の息吹は、旅の始まりにふさわしい風情がありました。</p>
+            </div>
+            <div class="image-block">
+                <img src="images/kakunodate.png" alt="角館武家屋敷">
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Tazawa Lake -->
+    <section class="slide reverse">
+        <div class="decoration bottom-left">神秘</div>
+        <div class="slide-content">
+            <div class="text-block">
+                <h2>日本一深い湖・田沢湖</h2>
+                <p>続いて訪れたのは、瑠璃色の湖面が美しい田沢湖。</p>
+                <p>黄金に輝く「たつこ像」は、その美しさゆえに龍になったという伝説を持つ象徴的な存在です。</p>
+                <p>湖の深さが生み出す神秘的な青色は、見る角度によって表情を変え、いつまでも眺めていられました。</p>
+            </div>
+            <div class="image-block">
+                <img src="images/tazawa_lake.png" alt="田沢湖とたつこ像">
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Kiritampo -->
+    <section class="slide">
+        <div class="decoration top-right">美食</div>
+        <div class="slide-content">
+            <div class="text-block">
+                <h2>秋田の味覚・きりたんぽ鍋</h2>
+                <p>旅の楽しみといえば、やはり地元の美食。</p>
+                <p>比内地鶏の出汁が染み込んだ「きりたんぽ」は、もちもちとした食感と香ばしさが絶品。</p>
+                <p>セリやマイタケなどの具材と共に囲炉裏を囲んで食べる温かい鍋は、心も体も満たしてくれました。</p>
+            </div>
+            <div class="image-block">
+                <img src="images/kiritampo.png" alt="きりたんぽ鍋">
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Nyuto Onsen -->
+    <section class="slide reverse">
+        <div class="decoration bottom-left">癒し</div>
+        <div class="slide-content">
+            <div class="text-block">
+                <h2>秘湯の趣・乳頭温泉郷</h2>
+                <p>旅の締めくくりは、山深い場所に佇む乳頭温泉郷へ。</p>
+                <p>白濁したお湯に浸かりながら眺める原生林の景色は、まさに非日常の極み。</p>
+                <p>古き良き湯治場の雰囲気を残す建物と、効能豊かな温泉に心から癒やされました。</p>
+            </div>
+            <div class="image-block">
+                <img src="images/nyuto_onsen.png" alt="乳頭温泉郷">
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Summary -->
+    <section id="slide-summary" class="slide">
+        <div class="slide-content">
+            <div class="text-block">
+                <h2>旅のまとめ</h2>
+                <p>歴史的な街並み、神秘的な自然、心温まる郷土料理、そして至福の温泉。</p>
+                <p>秋田の魅力は、その「深さ」にあると感じました。</p>
+                <p>慌ただしい日常を忘れ、五感すべてで日本の良さを再発見する素晴らしい旅となりました。</p>
+                <br>
+                <p>ご清聴ありがとうございました。</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
